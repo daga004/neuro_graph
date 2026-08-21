@@ -1,0 +1,24 @@
+k=  2  LOC_R0=0.9900  ACT_hard=0.9900 Δact=+0.00  act_zerofrac=0.459
+k=  5  LOC_R0=0.9560  ACT_hard=0.9620 Δact=+0.60  act_zerofrac=0.392
+k= 10  LOC_R0=0.9160  ACT_hard=0.9130 Δact=-0.30  act_zerofrac=0.343
+k= 20  LOC_R0=0.8465  ACT_hard=0.8545 Δact=+0.80  act_zerofrac=0.295
+k= 40  LOC_R0=0.7402  ACT_hard=0.7410 Δact=+0.08  act_zerofrac=0.283
+k= 70  LOC_R0=0.6787  ACT_hard=0.6783 Δact=-0.04  act_zerofrac=0.305
+k=100  LOC_R0=0.6357  ACT_hard=0.6311 Δact=-0.46  act_zerofrac=0.317
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t0act_seed0__mini_mps.json
+k=  2  LOC_R0=0.9350  ACT_hard=0.9450 Δact=+1.00  act_zerofrac=0.510
+k=  5  LOC_R0=0.9660  ACT_hard=0.9660 Δact=+0.00  act_zerofrac=0.366
+k= 10  LOC_R0=0.9040  ACT_hard=0.9050 Δact=+0.10  act_zerofrac=0.328
+k= 20  LOC_R0=0.8625  ACT_hard=0.8580 Δact=-0.45  act_zerofrac=0.280
+k= 40  LOC_R0=0.7873  ACT_hard=0.7865 Δact=-0.08  act_zerofrac=0.258
+k= 70  LOC_R0=0.6984  ACT_hard=0.6991 Δact=+0.07  act_zerofrac=0.304
+k=100  LOC_R0=0.6415  ACT_hard=0.6385 Δact=-0.30  act_zerofrac=0.315
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t0act_seed1__mini_mps.json
+k=  2  LOC_R0=0.9950  ACT_hard=0.9950 Δact=+0.00  act_zerofrac=0.432
+k=  5  LOC_R0=0.9280  ACT_hard=0.9260 Δact=-0.20  act_zerofrac=0.360
+k= 10  LOC_R0=0.8500  ACT_hard=0.8530 Δact=+0.30  act_zerofrac=0.300
+k= 20  LOC_R0=0.8100  ACT_hard=0.8165 Δact=+0.65  act_zerofrac=0.262
+k= 40  LOC_R0=0.7755  ACT_hard=0.7732 Δact=-0.23  act_zerofrac=0.261
+k= 70  LOC_R0=0.7011  ACT_hard=0.6950 Δact=-0.61  act_zerofrac=0.309
+k=100  LOC_R0=0.6318  ACT_hard=0.6268 Δact=-0.50  act_zerofrac=0.332
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t0act_seed2__mini_mps.json

@@ -1,0 +1,45 @@
+=== lowrank rank=18 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4871.08it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "params": 33152,
+  "ffn_params": 13074432,
+  "compress": 394.38,
+  "val_mse": 0.61591,
+  "val_cos": 0.9362,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 26.873686829462144,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== lowrank rank=5 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5022.19it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 5,
+  "params": 9856,
+  "ffn_params": 13074432,
+  "compress": 1326.55,
+  "val_mse": 0.94359,
+  "val_cos": 0.9031,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 30.99676855734227,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== LOWRANK CTRL DONE ===

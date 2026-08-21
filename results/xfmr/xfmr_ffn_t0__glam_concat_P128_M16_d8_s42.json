@@ -1,0 +1,18 @@
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "params": 919424,
+  "ffn_params": 13074432,
+  "compress": 14.22,
+  "val_mse": 0.39304,
+  "val_cos": 0.959,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 23.895730138894958,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}

@@ -6,6 +6,42 @@
 
 ---
 
+## Future / parking lot
+
+- **FPGA validation of phase-addition / root-of-unity energy (2026-08-19, off critical path).**
+  Energy-compute branch closed on GPU 3 ways (cw_energy001 LUT 4.2×, cw_energy002
+  live-cos 2.9×, cw_energy003 raw-add 4.2× — FMA is GPU's cheapest op, mul→add is a
+  non-lever on GPU). The compute-energy win is REAL only on LUT-native reconfigurable
+  hardware (BRAM LUT ~free, adder ~4× cheaper than float mul in gates). Get a
+  ~$200–300 board (Digilent Arty A7-100T pure-FPGA, or PYNQ-Z2 / Kria KV260 Zynq =
+  ARM + Python PYNQ on-ramp). SGNNET (35K params, ~1M MACs) fits ENTIRELY in on-chip
+  BRAM → prototype root-of-unity datapath, measure Joules on the board power rail,
+  prove the analytical 2.73× ceiling. Board is for energy/datapath validation NOT
+  throughput (GPU beats it ~1000× on raw MAC/s). Separate hardware paper, after Paper 1.
+  See `complex_weights/FINDINGS.md` energy section + `cw_energy003/learnings.md`.
+
+---
+
+## GPU execution-layer levers (CNN deploy) — cw_gpu001 DONE (2026-08-20)
+
+**cw_gpu001 free-lunch ladder (5060 Ti CUDA, EfficientVGG, B=32).** DONE.
+`complex_weights/experiments/cw_gpu001_freelunch/`. Deploy path was fp32-eager NCHW
+= leaving ~2× wall / ~2× energy / ~4.6× peak-mem free. **torch.compile is the single
+load-bearing lever** (R0→R3 2.37× GA5 / 2.06× Dense; 186→41 MB). channels_last +
+bf16-autocast in EAGER HURT — net is launch-bound at this size, only fusion pays.
+MACs still predict CUDA latency (Dense/GA5 wall 1.50× vs MAC 1.42×, matches MPS
+prior) → depthwise GA line's MAC currency VALID on real CUDA; step037 open Q closed.
+
+**Next (queued, not launched):**
+- **cw_gpu002** int8 IMMA + 2:4 sparsity on the R3-compiled baseline (needs
+  fine-tune + accuracy eval). Only rungs left after the R3 win.
+- **Deploy/paper Pareto must use R3-compiled numbers**, not fp32-eager (champion GPU
+  latency/energy/memory ~2×/2×/4.6× better than currently claimed).
+- **Accuracy-at-iso-energy:** compile frees ~2× energy → spend on wider EfficientVGG
+  at old energy budget, measure accuracy gain (keep depthwise — dense 1.5× costlier).
+
+---
+
 ## FINAL EFFICIENCY CONFIG (2026-04-11) — step199
 
 **95.52% @ 0.98M routing MACs — both ≤1% FLOPs AND ≤1% params met simultaneously.**
@@ -215,7 +251,8 @@ T1 3-seed CIFAR100 CONFIRMED: LOC 63.70 ±0.15 vs plain Linear 65.78 ±0.17 = **
 FACTOR C-stable (~5–6×); accuracy COST scales with difficulty (≈0pp Imagenette → −2.08pp CIFAR100). Genuine Pareto
 tradeoff, not free on hard tasks.
 
-**responsibility→params (the /goal) — DONE (T0, 2026-08-17). CONFIRMED, split verdict.**
+**responsibility→params (the /goal) — DONE (T1 A/B + T0 all-4-candidates, 2026-08-17). CONFIRMED, split verdict.**
+T1 5-ordering (75ep/50%) HOLDS split, sharper: A Δrdout −0.10→−5.97pp; B param× 3.44→6.03 (k-indep arithmetic) but acc-cost grows −0.10→−2.20pp@k100 = Pareto tradeoff. **All 4 top candidates swept vs k — only A tracks responsibility.** (C) activation RReLU→hard-ReLU (5-ord T0): hard-ReLU infer accuracy-FREE (Δact +0.00→−0.34pp), zero_frac 0.27–0.47 ≤ ~0.50 plain-ReLU baseline & flat in k → responsibility-INDEPENDENT free hardness, no energy lever; data `ktraj_t0act_seed{0..4}`. (D) ΔW-proj graph (5-ord T0): param-free base=CHANCE (≈1/k), ΔW-proj mandatory (+31→+59pp non-monotonic peak k10), body params k-fixed ~33K; DW 33.9%@k100 ≪ LOC 63% ≪ Linear 65% → makes graph work but backbone B stronger; data `ktraj_t0dw_seed{0..4}`. Scripts `scratchpad/ktraj.py` (--mode full/act), `scratchpad/ktraj_dw.py`.
 User: is param-collapse driven by model responsibility (# classes k), not dataset? "Collapsing responsibility collapses
 params — fair? test both approaches." Random k-class CIFAR100 subsets, features fixed, only k varies; nested-ordering
 trajectory (`scratchpad/ktraj.py`, 5 random class permutations, cumulative k=2,5,10,20,40,70,100) removes per-draw
@@ -533,9 +570,10 @@ pointing the same way is not evidence** — and note the b32 column was fine und
 71%), so contention corrupts the *fixed* term and batch-1 numbers are the fragile ones. Any future b1
 timing must record card state alongside the result.
 
-**seg_step024 encoder block family at iso-GMAC — RUNNING (mini_mps, launched 2026-08-17,
-`scripts/seg/seg_step024_blocks.py --tag t0`, log `logs/seg/seg_step024_blocks_t0__mini_mps.log`).**
-5 cells x 5 seeds x 60ep, ~2h. First time the ENCODER BLOCK has been varied in this line — E0-E12 are
+**seg_step024 encoder block family at iso-GMAC — DONE (mini_mps, 2026-08-17,
+`scripts/seg/seg_step024_blocks.py --tag t0`, log `logs/seg/seg_step024_blocks_t0__mini_mps.log`,
+result `results/seg/seg_step024_t0__mini_mps.json`, 15,846s).**
+5 cells x 5 seeds x 60ep. First time the ENCODER BLOCK has been varied in this line — E0-E12 are
 all VGG-shaped dense 3x3, an inherited constraint, never a measured choice. Blocks live in the new
 `scripts/seg/seg_blocks.py`; the driver swaps `SegNet.enc` rather than adding arms, so nothing in
 `seg_encoders.py` changes.
@@ -551,6 +589,139 @@ residual on the c->c repeats, so vgg-e8 isolates the skip), `sep` (w=3.26), `ir`
 residual, w=0.92), `cnx` (ConvNeXt 7x7 dw + 4x MLP, w=0.40). Held fixed: reps [2,2,3], stride 8,
 encoder out PINNED at 128ch so the feature hint is identical across cells, `lean` pyramid, E2 teacher,
 arm H1, 60ep, seeds 42-46. Bar +1.2pp over `e8`, same as seg_step022; cheaper-and-neutral = Pareto win.
+
+| cell | width | mean | +- | d_pp | params | GMAC | s/run | verdict |
+|---|---|---|---|---|---|---|---|---|
+| e8 | 1.000 | 0.2516 | .0070 | base | 731,624 | 0.8450 | 297 | BASE |
+| vgg | 0.859 | 0.2562 | .0066 | +0.46 | 711,835 | 0.8546 | 441 | WIN(pareto) |
+| sep | 3.261 | 0.2546 | .0115 | +0.30 | 457,383 | 0.8517 | 1155 | WIN(pareto) |
+| ir | 0.919 | 0.2430 | .0063 | -0.86 | 676,476 | 0.8375 | 686 | WIN(pareto) |
+| cnx | 0.402 | 0.2674 | .0082 | +1.58 | 902,554 | 0.8467 | 591 | **WIN** |
+
+**Finding 1 — `cnx` CONFIRMED, the first outright WIN in this line since the feature hint
+(seg_step010).** +1.58pp clears the pre-registered bar. It costs +23% params (902,554 vs 731,624) at
+the same GMAC, so it is an accuracy end of the frontier, not a free lunch. The frontier now has two
+ends at one budget: `sep` for memory (-37% params, +0.30pp) and `cnx` for accuracy (+1.58pp, +23%
+params). **`ir` is DOMINATED** — `sep` beats it on both axes (+1.16pp and 32% fewer params), so the
+Pareto tag its -0.86pp/-8%-params earns under the rule is technically true and practically dead.
+Inverted residuals expand INSIDE the block, so at iso-GMAC the budget goes to hidden width a 16x16
+grid cannot use.
+
+**Finding 2 — MACs are the WRONG BUDGET VARIABLE, and this is the bigger result for the paper.** At
+iso-GMAC within +-1%, mean wall-clock per run spans 297s -> 1155s, a **3.9x range**. `sep` is the
+MAC-cheapest block per layer and the SLOWEST net built from it: depthwise convs are kernel-launch
+bound, not arithmetic bound. Any "efficient architecture" claim priced in MACs is unfalsifiable
+against a 3.9x hidden term. This is the same lesson as seg_step015/021 (latency is slot-dependent)
+arriving from the opposite direction — there the confound was the card, here it is the block. Tag
+CONFIRMED for wall-clock on mini_mps; JOULES ARE NOT MEASURED and the ordering may differ on a card
+with different launch overhead, so a 5060ti replication is required before this goes in the paper.
+
+**Finding 3 (free, from `vgg` - `e8`) — the residual alone is +0.46pp at NEGATIVE cost** (711,835 vs
+731,624 params; the width solver shrank the interior to pay for it). Below the bar, so NEUTRAL on
+accuracy, but it is strictly the better default. Every remaining VGG-shaped arm in this line should
+carry a skip on its c->c repeats.
+
+**Cross-step HYPOTHESIS worth chasing: `cnx` AT SCRATCH (0.2674) BEATS seg_step022's `lean` WITH the
+sliced ImageNet init (0.2618), at lower GMAC (0.8467 vs 0.8450 — parity) .** If it holds, the +4.26pp
+init advantage that dictated this step's whole design is not insurmountable by architecture. NOT
+CONFIRMED: the two numbers come from different harnesses (different stem, different run), so they are
+not paired. A paired `lean`-vs-`cnx` cell is needed before this is claimed anywhere.
+**Seed-spread caveat:** `sep` nearly doubled its spread (+-0.0115 vs `e8`'s +-0.0070). Wide depthwise
+stacks at scratch are less stable, which matters because scratch is exactly this step's regime.
+**Convergence:** best_ep means 37-45 across cells, all well inside 60 epochs; no cell was truncated.
+
+**Follow-on (needs go-ahead):** find an init for `cnx` — the question this step explicitly deferred.
+It cannot slice VGG, so the options are self-supervised pretraining on the same imagenette pool, or
+distilling the encoder from the E2 teacher before the seg head is attached.
+
+**seg_step026 block timing on CUDA — DONE (5060ti_cuda, 2026-08-19,
+`scripts/seg/seg_step026_block_timing.py`, log
+`logs/seg_step026_block_timing__5060ti_cuda.log`, result
+`results/seg/seg_step026_t0__5060ti_cuda.json`).**
+The 5060ti replication seg_step024's Finding 2 demanded. Timing only — no training. Widths **read**
+from `results/seg/seg_step024_t0__mini_mps.json`; GMACs match to 4dp
+(0.8450/0.8546/0.8517/0.8375/0.8467), which is the check that the read happened. Card idle at launch
+(`compute_apps: []`, 48/16311 MiB, 0% util), so b1 is admissible under the seg_step015 rule.
+
+| cell | GMAC | b1_fwd | b1_fwd_bwd | b32_fwd | b32_fwd_bwd |
+|---|---|---|---|---|---|
+| e8 | 0.8450 | 0.39 / 1.00x | 1.63 / 1.00x | 6.92 / 1.00x | 23.07 / 1.00x |
+| vgg | 0.8546 | 0.48 / 1.24x | 1.81 / 1.12x | 9.26 / 1.34x | 28.13 / 1.22x |
+| sep | 0.8517 | 0.63 / 1.62x | 2.53 / 1.56x | 26.11 / 3.77x | 79.23 / 3.43x |
+| ir | 0.8375 | 0.84 / 2.16x | 4.91 / 3.02x | 32.29 / 4.67x | 79.44 / 3.44x |
+| cnx | 0.8467 | 0.95 / 2.43x | 2.84 / 1.74x | 15.16 / 2.19x | 44.61 / 1.93x |
+
+**CONFIRMED — MACs misprice compute on CUDA too.** goals.md pre-registered two branches: architectural
+(ratio survives at ~3-4x) vs launch-bound (compresses to <=2x). At b32 fwd+bwd — the batch behind
+seg_step024's 297s->1155s — `sep`/`e8` = **3.43x on CUDA vs 3.89x on MPS**. Architectural branch,
+unambiguously; no third run needed. A card that amortises dispatch far better than MPS does NOT rescue
+`sep`; the penalty is arithmetic intensity of wide depthwise stacks, not launch overhead. Two-backend
+confirmation clears seg_step024 Finding 2 for the paper. **Joules still NOT measured** — that is the
+axis the goal actually cares about and remains the open follow-on.
+
+**Variance caveat.** `sep` b32_fwd_bwd p90-p10 = 56.0 ms on a 79.2 ms median; `ir` b32_fwd_bwd 48.9 ms
+on 79.4 ms; `ir` b1_fwd p90-p10 = 2.261 ms, LARGER than its own 0.844 ms median. Card was idle, so
+this is allocator/autotune jitter, not co-tenancy. Table reports medians. **`ir` b1 is not quotable.**
+
+**Method note.** `tm` reported this job `done` with the artifact absent and the controller-local
+`run.log` empty; the run had actually succeeded and only the reporting was broken. Five
+training-manager defects of one class (controller reports success it never verified; loses information
+at the local<->remote boundary) were found and patched. Result was written `*__local.json` because the
+launcher never exported `SGN_SLOT`; retagged `5060ti_cuda` with a `slot_note` recording provenance,
+not silently renamed.
+
+**seg_step027 block ENERGY on CUDA — DONE (5060ti_cuda, tm job 25 exit 0, 2026-08-19,
+`scripts/seg/seg_step027_block_energy.py` + `scripts/seg/seg_power.py`, result
+`results/seg/seg_step027_t0__5060ti_cuda.json`).**
+Joules per iteration for the five iso-GMAC cells — the axis the efficiency goal actually names, never
+measured anywhere in this line before. Sustained 12.0 s window after 3.0 s warmup, `nvidia-smi
+power.draw` at ~8 Hz, trapezoidal integration over real sample timestamps; idle 5.87 W subtracted for
+the net column. Widths **read** from seg_step024; GMACs match to 4dp. Card sole tenant
+(`compute_apps: []`). 20/20 windows carry >= 100 power samples (min 100, max 103).
+
+| cell | b32 fwd+bwd ms | W | mJ/it | t_ratio | J_ratio | Jnet_ratio |
+|---|---|---|---|---|---|---|
+| e8 | 23.058 | 111.36 | 2566.4 | 1.00x | 1.00x | 1.00x |
+| vgg | 28.135 | 119.29 | 3340.0 | 1.22x | 1.30x | 1.31x |
+| sep | 68.448 | 128.33 | 8699.6 | 2.97x | 3.39x | 3.45x |
+| ir | 79.213 | 128.45 | 10147.8 | 3.44x | 3.95x | 3.99x |
+| cnx | 44.554 | 140.07 | 6228.7 | 1.93x | 2.43x | 2.46x |
+
+**Pre-registered branch (a) fires — but the MECHANISM is FALSIFIED.** goals.md predicted branch (b):
+if `sep` is launch-bound it idles the SMs and should draw *markedly less* power than `e8` while
+staying ~3.4x slower, which would reverse its verdict for a battery drone. It draws **more** — 128.33 W
+vs 111.36 W at b32 fwd+bwd, and 108.40 W vs 72.38 W at b1 fwd, where the depthwise families are the
+hottest cells measured. Dispatch-limited did not mean cool. So **wall-clock UNDERSTATES the energy
+cost of the depthwise/grouped families**: J_ratio >= t_ratio in every block for every non-`e8` cell
+but one. The drone case against `sep`/`ir` is *stronger* than seg_step026 implied, not weaker — the
+opposite of the risk this step was written to check. `e8` sweeps every axis at every batch in both
+modes. Wall-clock survives as a proxy only because it is conservative, not because it is faithful.
+
+Lone exception, **CONFIRMED by t1** (was HYPOTHESIS): `cnx` at b1 fwd decouples favourably — below
+`e8` in power, J_ratio 2.283 [2.223, 2.355] < t_ratio 2.461 [2.455, 2.461], non-overlapping (t1
+`--reps 3`); `cnx` max 68.74 W < `e8` min 72.00 W. Wall-clock *overstates* `cnx` energy at b1 — mirror
+of the `sep`/`ir` understatement. Reverses hard at b32 (140.90 W, hottest cell); does not rescue `cnx`
+overall (still 2.28x `e8` energy at b1).
+
+**Gate 4 CLOSED by seg_step027b t1** (5060ti_cuda, tm job 26 exit 0, 2026-08-20, `--reps 3`,
+`results/seg/seg_step027_t1__5060ti_cuda.json`). 3 windows per (cell, batch, mode): b32 medians
+reproduce t0 to <=0.28% (time) / <=2.1% (energy), spreads now quotable and tight (ms +-0.01 ms),
+`clocks.sm` steady 2760 MHz (no drift). Quote median-of-3, not a single window. Contention guard
+hardened to per-window `card_state` (60/60 windows clean; first t1 run's CONTAMINATED flag was
+self-PID, now excluded via `os.getpid()`).
+
+**Method caveat — the time ratio moved.** `sep`/`e8` b32 fwd+bwd = **2.97x here vs seg_step026's
+3.43x** (13% lower). Not thermal: e8/vgg/cnx reproduce seg_step026's b32 medians to <= 0.12% in this
+same run, and the `sep` move sits inside its own seg_step026 p90-p10 (56.0 ms on 79.2 ms) — `sep`
+instability, present in both runs. All 10 b32 pairs land inside seg_step026 spreads; cnx, measured
+last, matching to 0.12% is also the strongest no-contention evidence for the whole run. b1 IS
+method-bound (sustained loop vs per-rep sync moves e8/vgg/sep/cnx 4-16%, outside spreads). Quote
+whichever method the paper names; prefer seg_step026's median-of-reps for pure timing.
+
+**Scope limit.** Net-of-idle barely moves any ratio (5.87 W idle against 111-140 W under load), so
+gross/net does not discriminate architectures on this card. That would not hold on an SoC with a large
+idle fraction. **Do NOT extrapolate these joules to drone silicon** — discrete-GPU idle and clock
+behaviour are not representative. Flag any paper claim that does.
 
 **seg_step022/023 M_FPM pyramid — DONE (mini_mps, 2026-08-16, `scripts/seg/seg_step022_pyramid.py
 --tag t0`, log `logs/seg/seg_step022_pyramid_t0__mini_mps.log`).** 8 cells x 5 seeds x 60ep, E2->E7, arm H1
@@ -1076,6 +1247,10 @@ Key finding: GA never tested true dilation (n_br=1 → dil_rates=(1,) always). G
 
 **Vision-debt T0 batch (see learnings/VISION_DEBT.md + VISION_REVIEW_2026-06-10.md):**
 - **step989 T0**: **DONE-KILLED-CONFIRMED (2026-06-11)**. Transformer FFN distillation. Ref_mlp: cos_sim=0.581. A_sgnnet_d16: cos_sim=0.187 (KILL). B_sgnnet_d32: cos_sim=0.213 (KILL). Threshold: cos_sim≥0.5. Both massively below. **SGNNET cannot replicate GPT-2 FFN. Founding vision retired. Paper scope = VGG FC replacement only.** VISION_DEBT fully DONE.
+- **xfmr_ffn_t0 (GLAM-on-Qwen2.5-0.5B block-23 FFN)**: **DONE-KILLED-CONFIRMED (2026-08-18, 3 seeds).** Cache-distill harness (WikiText-2, 278K tok) → GLAM student vs iso-param low-rank U·V control. At 33K params: lowrank r18 cos 0.9362±0.0001 / ppl 26.96, GLAM add-d32 cos 0.9298±0.0002 / ppl 27.45 — **low-rank Pareto-dominates, ~30σ.** GLAM structure never beats plain low-rank on full-rank FFN. Re-confirms step989 kill on a stronger harness (cos 0.187→0.93) — FFN's only compressible structure is output *rank* (Eckart-Young), multiplicative mixing redundant. Do NOT advance. Concept: transformer_ffn_distillation_plan.md. Redirect arms (residual target, low-rank⊕nonlinear correction) recorded, none launched.
+- **xfmr_ffn_t0 monarch (structured near-linear vs low-rank)**: **DONE-KILLED-CONFIRMED (2026-08-19, 3 seeds).** User's quadratic→near-linear idea = Monarch/butterfly (block-diag·perm·block-diag). Monarch(28×32, 54,656 params) vs EXACT iso-param low-rank r30: monarch cos 0.9308±0.0001 / ppl 27.63 vs lowrank cos 0.9458±0.0000 / ppl 26.06 (~150σ). Monarch 54K even below low-rank r18 @ 33K (0.9362). Full-rank structured sparsity loses — FFN linear part is low-effective-rank, Eckart-Young low-rank optimal. Module src/sgnnet/model_monarch.py, arm added to distill_ffn_t0.py.
+- **struct_vs_lowrank crossover sweep**: **DONE-CONFIRMS-KILL (2026-08-19, 3 seeds, `scripts/xfmr/structured_vs_lowrank_rank_sweep.py`).** Fit Monarch vs iso-param low-rank r30 to synthetic targets with controlled singular spectrum. Monarch beats low-rank ONLY at eff_rank≈full (896: cos 0.255 vs 0.181); at 90%-full (eff_rank 810) low-rank already wins; dominates below (eff_rank 33: 0.965 vs 0.589). Structured sub-quadratic maps win only on near-flat spectra — NO learned sublayer has that (FFN + attention both low-rank). **Closes attention-target redirect too. Structured near-linear (Monarch/butterfly) KILLED as transformer vehicle, CONFIRMED, general boundary.** Publishable negative result mapping the spectral boundary.
+- **qwen_blk23_spectra measurement**: **DONE-CONFIRMS-BOUNDARY (2026-08-20, `scripts/xfmr/measure_qwen_spectra.py`, `results/xfmr/qwen_blk23_spectra.json`).** SVD'd real Qwen2.5-0.5B block-23 maps to upgrade the crossover boundary from cited (Linformer) to measured. Participation-ratio pr_frac (eff_rank/D): FFN empirical distill target **0.296** (pr 265, k90 163, lstsq ceiling rel_mse 0.055); q_proj 0.437; o_proj 0.554; k_proj 0.668 (dim128 GQA); v_proj 0.807 (dim128). Crossover needs pr_frac≳0.9 — NO map reaches it; every full-896 map 0.30–0.55, FFN deepest. **General boundary now MEASURED, CONFIRMED end-to-end: structured near-linear Pareto-dominated on every real transformer sublayer.** Goal-2 negative-result section ready. Next = writeup, then back to Goal-1 (ship milestone).
 - **step990 T0**: **DONE-ADVANCE** — additive dynamic connectivity. Ref=61.27%, A=+0.67pp, B=+1.51pp, C=+1.15pp. ALL ADVANCE. **step993 T1 RUNNING (mini_mps).**
 - **step991 T0**: **KILLED-CONFIRMED** — Hebbian prune-grow. Ref=85.40%, A=−38.19pp, B=−14.29pp, C=−49.81pp. Epoch-boundary rewiring destroys routing. Brief §9 retired.
 - **step992 T0**: **KILLED-CONFIRMED** — K-means init. Ref=85.58%, A=−1.83pp, B=−3.11pp. Random init wins. Brief §6.1 retired.

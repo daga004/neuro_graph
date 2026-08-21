@@ -1,0 +1,62 @@
+{
+  "D": 896,
+  "monarch_params": 53760,
+  "lowrank_params": 53760,
+  "rows": [
+    {
+      "decay": 0.0,
+      "eff_rank": 896.0,
+      "monarch_cos": 0.2548,
+      "monarch_cos_sd": 0.0005,
+      "monarch_relmse": 0.936,
+      "lowrank_cos": 0.1814,
+      "lowrank_cos_sd": 0.0003,
+      "lowrank_relmse": 0.9665,
+      "winner": "monarch"
+    },
+    {
+      "decay": 0.25,
+      "eff_rank": 810.7,
+      "monarch_cos": 0.261,
+      "monarch_cos_sd": 0.0005,
+      "monarch_relmse": 0.9326,
+      "lowrank_cos": 0.3892,
+      "lowrank_cos_sd": 0.0009,
+      "lowrank_relmse": 0.8445,
+      "winner": "lowrank"
+    },
+    {
+      "decay": 0.5,
+      "eff_rank": 462.8,
+      "monarch_cos": 0.3465,
+      "monarch_cos_sd": 0.0012,
+      "monarch_relmse": 0.8639,
+      "lowrank_cos": 0.7125,
+      "lowrank_cos_sd": 0.001,
+      "lowrank_relmse": 0.4648,
+      "winner": "lowrank"
+    },
+    {
+      "decay": 1.0,
+      "eff_rank": 33.1,
+      "monarch_cos": 0.5889,
+      "monarch_cos_sd": 0.0016,
+      "monarch_relmse": 0.4495,
+      "lowrank_cos": 0.9651,
+      "lowrank_cos_sd": 0.0006,
+      "lowrank_relmse": 0.0382,
+      "winner": "lowrank"
+    },
+    {
+      "decay": 2.0,
+      "eff_rank": 2.5,
+      "monarch_cos": 0.6308,
+      "monarch_cos_sd": 0.003,
+      "monarch_relmse": 0.4418,
+      "lowrank_cos": 0.9702,
+      "lowrank_cos_sd": 0.0007,
+      "lowrank_relmse": 0.0123,
+      "winner": "lowrank"
+    }
+  ]
+}

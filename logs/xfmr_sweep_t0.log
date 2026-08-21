@@ -1,0 +1,130 @@
+=== --arm linear ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3989.15it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5262.89it/s]
+[cache] train (278862, 896) val (24373, 896) -> data/store_qwen_blk23.h5
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5194.72it/s]
+{
+  "arm": "linear",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "params": 803712,
+  "ffn_params": 13074432,
+  "compress": 16.27,
+  "val_mse": 0.36834,
+  "val_cos": 0.9617,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 23.583962968793067,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== --arm glam --across concat --P 128 --M 16 --d_out 8 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:33,  3.09it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 781.60it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "params": 919424,
+  "ffn_params": 13074432,
+  "compress": 14.22,
+  "val_mse": 0.39304,
+  "val_cos": 0.959,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 23.895730138894958,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== --arm glam --across concat --P 128 --M 16 --d_out 4 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4164.86it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 4,
+  "across": "concat",
+  "params": 460160,
+  "ffn_params": 13074432,
+  "compress": 28.41,
+  "val_mse": 0.51402,
+  "val_cos": 0.9471,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 25.065594893691543,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== --arm glam --across concat --P 128 --M 16 --d_out 2 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4119.90it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 2,
+  "across": "concat",
+  "params": 230528,
+  "ffn_params": 13074432,
+  "compress": 56.72,
+  "val_mse": 0.65275,
+  "val_cos": 0.9341,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 26.17863625983041,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== --arm glam --across add --P 128 --M 16 --d_out 32 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4941.53it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 32,
+  "across": "add",
+  "params": 33664,
+  "ffn_params": 13074432,
+  "compress": 388.38,
+  "val_mse": 0.68035,
+  "val_cos": 0.9295,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.568558850504253,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== --arm glam --across add --P 128 --M 16 --d_out 8 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4631.85it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "add",
+  "params": 9088,
+  "ffn_params": 13074432,
+  "compress": 1438.65,
+  "val_mse": 0.99514,
+  "val_cos": 0.9001,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 30.892570442113048,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+=== SWEEP DONE ===

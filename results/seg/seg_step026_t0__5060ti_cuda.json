@@ -1,0 +1,153 @@
+{
+  "step": "seg_step026",
+  "device": "cuda",
+  "slot": "5060ti_cuda",
+  "res": 128,
+  "iters": 50,
+  "warmup": 10,
+  "widths_from": "results/seg/seg_step024_t0__mini_mps.json",
+  "card_state": {
+    "device": "cuda",
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu": "48 MiB, 16311 MiB, 0 %",
+    "compute_apps": []
+  },
+  "cells": {
+    "e8": {
+      "width": 1.0,
+      "n_params": 731624,
+      "gmacs": 0.845,
+      "timing": {
+        "b1_fwd": {
+          "ms": 0.391,
+          "p90_p10": 0.009,
+          "ratio_vs_e8": 1.0
+        },
+        "b1_fwd_bwd": {
+          "ms": 1.626,
+          "p90_p10": 0.052,
+          "ratio_vs_e8": 1.0
+        },
+        "b32_fwd": {
+          "ms": 6.918,
+          "p90_p10": 0.022,
+          "ratio_vs_e8": 1.0
+        },
+        "b32_fwd_bwd": {
+          "ms": 23.075,
+          "p90_p10": 0.04,
+          "ratio_vs_e8": 1.0
+        }
+      }
+    },
+    "vgg": {
+      "width": 0.8593750000102772,
+      "n_params": 711835,
+      "gmacs": 0.8546,
+      "timing": {
+        "b1_fwd": {
+          "ms": 0.484,
+          "p90_p10": 0.014,
+          "ratio_vs_e8": 1.238
+        },
+        "b1_fwd_bwd": {
+          "ms": 1.814,
+          "p90_p10": 0.07,
+          "ratio_vs_e8": 1.116
+        },
+        "b32_fwd": {
+          "ms": 9.256,
+          "p90_p10": 0.026,
+          "ratio_vs_e8": 1.338
+        },
+        "b32_fwd_bwd": {
+          "ms": 28.134,
+          "p90_p10": 0.03,
+          "ratio_vs_e8": 1.219
+        }
+      }
+    },
+    "sep": {
+      "width": 3.2609375,
+      "n_params": 457383,
+      "gmacs": 0.8517,
+      "timing": {
+        "b1_fwd": {
+          "ms": 0.632,
+          "p90_p10": 0.008,
+          "ratio_vs_e8": 1.616
+        },
+        "b1_fwd_bwd": {
+          "ms": 2.534,
+          "p90_p10": 0.214,
+          "ratio_vs_e8": 1.558
+        },
+        "b32_fwd": {
+          "ms": 26.105,
+          "p90_p10": 0.098,
+          "ratio_vs_e8": 3.773
+        },
+        "b32_fwd_bwd": {
+          "ms": 79.23,
+          "p90_p10": 56.014,
+          "ratio_vs_e8": 3.434
+        }
+      }
+    },
+    "ir": {
+      "width": 0.9192871093750001,
+      "n_params": 676476,
+      "gmacs": 0.8375,
+      "timing": {
+        "b1_fwd": {
+          "ms": 0.844,
+          "p90_p10": 2.261,
+          "ratio_vs_e8": 2.159
+        },
+        "b1_fwd_bwd": {
+          "ms": 4.907,
+          "p90_p10": 4.156,
+          "ratio_vs_e8": 3.018
+        },
+        "b32_fwd": {
+          "ms": 32.286,
+          "p90_p10": 11.104,
+          "ratio_vs_e8": 4.667
+        },
+        "b32_fwd_bwd": {
+          "ms": 79.437,
+          "p90_p10": 48.909,
+          "ratio_vs_e8": 3.443
+        }
+      }
+    },
+    "cnx": {
+      "width": 0.4021484375,
+      "n_params": 902554,
+      "gmacs": 0.8467,
+      "timing": {
+        "b1_fwd": {
+          "ms": 0.95,
+          "p90_p10": 0.008,
+          "ratio_vs_e8": 2.43
+        },
+        "b1_fwd_bwd": {
+          "ms": 2.836,
+          "p90_p10": 0.021,
+          "ratio_vs_e8": 1.744
+        },
+        "b32_fwd": {
+          "ms": 15.165,
+          "p90_p10": 0.024,
+          "ratio_vs_e8": 2.192
+        },
+        "b32_fwd_bwd": {
+          "ms": 44.608,
+          "p90_p10": 0.068,
+          "ratio_vs_e8": 1.933
+        }
+      }
+    }
+  },
+  "slot_note": "run tagged itself 'local' because launch_slot.sh does not export SGN_SLOT; retagged from tm queue entry 15 (slot 5060ti_cuda), corroborated by card_state.name=RTX 5060 Ti"
+}

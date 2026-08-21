@@ -1,0 +1,89 @@
+=== glam add d32 seed=43 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4784.93it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 32,
+  "across": "add",
+  "rank": 18,
+  "params": 33664,
+  "ffn_params": 13074432,
+  "compress": 388.38,
+  "val_mse": 0.67568,
+  "val_cos": 0.9299,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.362921960472722,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 43
+}
+=== lowrank r18 seed=43 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4819.43it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "params": 33152,
+  "ffn_params": 13074432,
+  "compress": 394.38,
+  "val_mse": 0.61773,
+  "val_cos": 0.9361,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.070627470695662,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 43
+}
+=== glam add d32 seed=44 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4786.55it/s]
+{
+  "arm": "glam",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 32,
+  "across": "add",
+  "rank": 18,
+  "params": 33664,
+  "ffn_params": 13074432,
+  "compress": 388.38,
+  "val_mse": 0.67517,
+  "val_cos": 0.9301,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.428546794884195,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 44
+}
+=== lowrank r18 seed=44 ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4010.56it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "params": 33152,
+  "ffn_params": 13074432,
+  "compress": 394.38,
+  "val_mse": 0.61465,
+  "val_cos": 0.9363,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 26.922370064498725,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 44
+}
+=== SEED CONFIRM DONE ===

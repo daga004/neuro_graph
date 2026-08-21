@@ -1,0 +1,70 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "layer": 23,
+  "D": 896,
+  "crossover_ref": "Monarch beats low-rank only at pr_eff_rank >~ 0.9*D",
+  "ffn_empirical_linear": {
+    "dim": 896,
+    "pr_eff_rank": 265.0,
+    "pr_frac": 0.296,
+    "k90": 163,
+    "k99": 494,
+    "s_max": 6.504,
+    "s_min": 1e-05,
+    "lstsq_rel_mse": 0.0548
+  },
+  "attn_weights": {
+    "q_proj": {
+      "shape": [
+        896,
+        896
+      ],
+      "dim": 896,
+      "pr_eff_rank": 391.6,
+      "pr_frac": 0.437,
+      "k90": 239,
+      "k99": 495,
+      "s_max": 3.249,
+      "s_min": 0.00011
+    },
+    "k_proj": {
+      "shape": [
+        128,
+        896
+      ],
+      "dim": 128,
+      "pr_eff_rank": 85.5,
+      "pr_frac": 0.668,
+      "k90": 63,
+      "k99": 100,
+      "s_max": 1.589,
+      "s_min": 0.06544
+    },
+    "v_proj": {
+      "shape": [
+        128,
+        896
+      ],
+      "dim": 128,
+      "pr_eff_rank": 103.3,
+      "pr_frac": 0.807,
+      "k90": 75,
+      "k99": 117,
+      "s_max": 2.114,
+      "s_min": 0.1016
+    },
+    "o_proj": {
+      "shape": [
+        896,
+        896
+      ],
+      "dim": 896,
+      "pr_eff_rank": 496.3,
+      "pr_frac": 0.554,
+      "k90": 335,
+      "k99": 574,
+      "s_max": 3.153,
+      "s_min": 0.00016
+    }
+  }
+}

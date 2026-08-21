@@ -1,0 +1,56 @@
+{
+  "config": {
+    "device": "cpu",
+    "batch": 32,
+    "repeats": 2,
+    "warmup": 1,
+    "slot": "local"
+  },
+  "idle_w": 0.0,
+  "results": {
+    "GA5_dw": {
+      "params": 523482,
+      "macs_per_img": 141275648,
+      "rungs": {
+        "R0_fp32_eager": {
+          "ms_per_inf": 266.3011874537915,
+          "gmacs_per_s": 16.976344639035645
+        },
+        "R1_channels_last": {
+          "ms_per_inf": 265.7936669420451,
+          "gmacs_per_s": 17.00876017104554
+        },
+        "R2_bf16_autocast": {
+          "ms_per_inf": 181.8749374942854,
+          "gmacs_per_s": 24.8567548573978
+        },
+        "R3_compile": {
+          "ms_per_inf": 178.99381241295487,
+          "gmacs_per_s": 25.25685483233386
+        }
+      }
+    },
+    "Dense_ctrl": {
+      "params": 562506,
+      "macs_per_img": 200779776,
+      "rungs": {
+        "R0_fp32_eager": {
+          "ms_per_inf": 312.9506044788286,
+          "gmacs_per_s": 20.530245796136985
+        },
+        "R1_channels_last": {
+          "ms_per_inf": 310.75341650284827,
+          "gmacs_per_s": 20.675405291774517
+        },
+        "R2_bf16_autocast": {
+          "ms_per_inf": 205.42647899128497,
+          "gmacs_per_s": 31.276166848347593
+        },
+        "R3_compile": {
+          "ms_per_inf": 201.2789164436981,
+          "gmacs_per_s": 31.920644971264007
+        }
+      }
+    }
+  }
+}

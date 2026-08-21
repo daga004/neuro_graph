@@ -1,0 +1,21 @@
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 30,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.52063,
+  "val_cos": 0.9458,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 25.973649151651273,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 43
+}

@@ -1,0 +1,138 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4658.87it/s]
+{
+  "arm": "monarch",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.66845,
+  "val_cos": 0.9308,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.629209507639334,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4998.00it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 30,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.52109,
+  "val_cos": 0.9459,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 26.071440369958427,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 42
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4661.02it/s]
+{
+  "arm": "monarch",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.66757,
+  "val_cos": 0.9309,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.612170736763684,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 43
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4925.02it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 30,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.52063,
+  "val_cos": 0.9458,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 25.973649151651273,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 43
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4942.76it/s]
+{
+  "arm": "monarch",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.66958,
+  "val_cos": 0.9307,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.643629236767396,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 44
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4727.43it/s]
+{
+  "arm": "lowrank",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 30,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.52059,
+  "val_cos": 0.9458,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 26.146532234963917,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 44
+}

@@ -108,6 +108,69 @@ Axis-B C-sweep above); B collapses the **feature-dim** (responsibility-free, ~0 
 general win). Data `results/glam/ktraj_t0_seed{0..4}__*.json`; subset draws
 `results/glam/{glam_step010,linprobe}_*sub*`. Both stores CIFAR100, features fixed, only k varies.
 
+### T1 promotion (paper-bound) — 5 orderings, 75ep/50%
+Same nested-ordering trajectory promoted to T1 for the paper. CONFIRMS the T0 split, sharper.
+
+| k | LOC R0 | R1 s0.9 | Δrdout | plainLIN | Δbb | param× |
+|---|---|---|---|---|---|---|
+| 2 | 97.20±2.01 | 97.10 | −0.10 | 97.30 | −0.10 | 3.44 |
+| 5 | 93.44 | 92.88 | −0.56 | 94.24 | −0.80 | 4.67 |
+| 10 | 89.00 | 87.36 | −1.64 | 89.04 | −0.04 | 5.30 |
+| 20 | 83.25 | 81.19 | −2.06 | 83.88 | −0.63 | 5.68 |
+| 40 | 75.76 | 71.59 | −4.17 | 76.51 | −0.75 | 5.89 |
+| 70 | 68.88±0.92 | 63.33 | −5.55 | 70.28 | −1.41 | 5.99 |
+| 100 | 63.17±0.20 | 57.19±0.17 | −5.97 | 65.37±0.28 | −2.20 | 6.03 |
+
+**CONFIRMED (5-ordering T1):**
+- **A responsibility-driven, sharper:** Δrdout −0.10 → −5.97pp, cleanly monotonic (T0 k=10 dip gone).
+- **B: param SAVING responsibility-INDEPENDENT (param× 3.44→6.03 = arithmetic 25088/4096, identical
+  to T0), but accuracy COST now grows with k** — Δbb −0.10 → −2.20pp at k=100 (vs ~0 at T0). More
+  epochs (75 vs 20) let plain `Linear(25088,k)` exploit its 6× params on the hard high-k tasks;
+  matches the standalone backbone T1 result (LOC vs Linear C=100 = −2.08pp). So B is a genuine
+  Pareto tradeoff at high k (6× params for ~2pp), NOT a free lunch — but the *param factor* itself
+  is still k-independent. A's readout budget genuinely collapses with responsibility; B's feature
+  compression is fixed-factor and only its accuracy price tracks difficulty.
+
+Data `results/glam/ktraj_t1_seed{0..4}__*.json`.
+
+### Approach C — activation RReLU→hard-ReLU (energy arm, 5 orderings, T0 20ep/50%)
+Coverage of the third top candidate (user Q: were all candidates swept vs responsibility?). Anneal
+GLAM leaky slope 1.0→1e-5 log-linear over training; infer HARD ReLU (real zeros). Score = Δacc vs
+LOC R0 dense + activation zero-fraction (energy proxy).
+
+| k | LOC R0 | ACT hard | Δact | zero_frac |
+|---|---|---|---|---|
+| 2 | 97.10±2.27 | 97.10 | +0.00 | 0.474±0.03 |
+| 10 | 88.74 | 88.78 | +0.04 | 0.318±0.02 |
+| 40 | 75.68 | 75.58 | −0.10 | 0.268±0.01 |
+| 100 | 63.71±0.32 | 63.37±0.44 | −0.34 | 0.322±0.01 |
+
+- **Hard-ReLU inference is accuracy-FREE at every k** (Δact +0.00 → −0.34pp; noise). The
+  train-soft/infer-hard schedule buys real zeros at essentially no cost even at k=100. CONFIRMED T0.
+- **But zero_frac 0.27–0.47 sits AT/BELOW the ~0.50–0.52 plain-norm→ReLU baseline** — the anneal does
+  NOT push sparsity above what plain ReLU already gives. Energy arm earns no *extra* zeros.
+- **Activation sparsity is responsibility-INDEPENDENT** — zero_frac does not rise with k (falls 0.47→0.27
+  then flat). Unlike A's class-dim budget, activation zeros do not track responsibility. Verdict: free
+  hardness (safe to ship real zeros), not a responsibility lever. Data `results/glam/ktraj_t0act_seed{0..4}__*.json`.
+
+### Approach D — ΔW-proj / anti-Hebbian graph routing (5 orderings, T0 20ep/50%)
+Fourth top candidate. SGNNET_SmallWorld graph: base = param-free neighbour-sum route vs ΔW-proj
+(`Z_nb·proj_coeff.abs()`, the +1.49pp survivor). dw body params k-fixed (~33K); readout ∝ k.
+
+| k | BASE (param-free) | DW (ΔW-proj) | Δdw | dw_par |
+|---|---|---|---|---|
+| 2 | 52.30±2.11 | 96.40±3.75 | +44.10 | 34,848 |
+| 10 | 19.60±2.94 | 78.60±3.05 | +59.00 | 34,976 |
+| 40 | 6.78±0.86 | 53.05±1.91 | +46.27 | 35,456 |
+| 100 | 2.88±0.14 | 33.86±0.14 | +30.98 | 36,416 |
+
+- **Base param-free route = pure CHANCE at every k** (≈1/k). Bare graph without learned routing is
+  dead; ΔW-proj is MANDATORY, not an increment. CONFIRMED T0 5-seed.
+- **Δdw is not a responsibility→param lever:** dw body params k-independent (~33K, only readout ∝ k,
+  like B); benefit non-monotonic (peaks +59pp@k10, falls to +31@k100 — difficulty, not k-linear).
+- **Graph ≪ LOC at high k:** DW 33.9%@k100 ≪ LOC R0 63% ≪ Linear 65%. ΔW-proj makes the graph *work*,
+  but backbone B is the stronger efficient arch here. Data `results/glam/ktraj_t0dw_seed{0..4}__*.json`.
+
 ## Backbone IS general (the resolving control) — LOC vs param-matched plain Linear(25088,C)
 Same T0 recipe (20ep/50%/seed42/AdamW+OneCycle). LOC = GLAMNet L1 P512 d_out8 M16 (locality +
 shared-pool merge front-end, then Linear(4096,C)). Plain = dense `Linear(25088,C)`.

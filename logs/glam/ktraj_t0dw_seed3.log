@@ -1,0 +1,5 @@
+k=  2  BASE=0.5550(32800p)  DW=0.9050(34848p)  Δdw=+35.00
+k= 10  BASE=0.2200(32928p)  DW=0.8050(34976p)  Δdw=+58.50
+k= 40  BASE=0.0798(33408p)  DW=0.5343(35456p)  Δdw=+45.45
+k=100  BASE=0.0295(34368p)  DW=0.3403(36416p)  Δdw=+31.08
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t0dw_seed3__mini_cpu.json

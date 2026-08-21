@@ -23,11 +23,9 @@ def _load_img(path, size, nearest=False):
 def load_scene(scene, size=(128, 128), train_n=200, seed=0):
     """Returns dict with train/test tensors: x [N,3,H,W], y [N,1,H,W] fg in {0,1},
     v [N,1,H,W] valid mask (1=count in loss/metric)."""
+    # NOTE: GT code 170 already marks non-ROI pixels, so the valid mask is
+    # derived from GT alone. (Some vendored ROI.bmp files are blank/broken.)
     lo, hi = _roi_range(scene)
-    roi = _load_img(os.path.join(scene, "ROI.bmp"), size, nearest=True)
-    roi = torch.from_numpy((roi > 127).astype(np.float32))
-    if roi.ndim == 3:
-        roi = roi[..., 0]
     xs, ys, vs = [], [], []
     for i in range(lo, hi + 1):
         xp = os.path.join(scene, "input", f"in{i:06d}.jpg")
@@ -44,7 +42,7 @@ def load_scene(scene, size=(128, 128), train_n=200, seed=0):
         valid = ((g != 85) & (g != 170)).astype(np.float32)
         xs.append(torch.from_numpy(x).permute(2, 0, 1))
         ys.append(torch.from_numpy(y)[None])
-        vs.append(torch.from_numpy(valid)[None] * roi[None])
+        vs.append(torch.from_numpy(valid)[None])
     x = torch.stack(xs); y = torch.stack(ys); v = torch.stack(vs)
     n = x.shape[0]
     g = torch.Generator().manual_seed(seed)

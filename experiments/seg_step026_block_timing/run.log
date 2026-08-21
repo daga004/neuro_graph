@@ -1,0 +1,39 @@
+
+==========================================================================
+seg_step026 block timing  cells=['e8', 'vgg', 'sep', 'ir', 'cnx']  device=cuda  slot=local
+  widths from results/seg/seg_step024_t0__mini_mps.json
+  card: {'device': 'cuda', 'name': 'NVIDIA GeForce RTX 5060 Ti', 'gpu': '48 MiB, 16311 MiB, 0 %', 'compute_apps': []}
+==========================================================================
+  e8   b1   fwd          0.391 ms  (p90-p10 0.009)
+  e8   b1   fwd_bwd      1.626 ms  (p90-p10 0.052)
+  e8   b32  fwd          6.918 ms  (p90-p10 0.022)
+  e8   b32  fwd_bwd     23.075 ms  (p90-p10 0.040)
+  vgg  b1   fwd          0.484 ms  (p90-p10 0.014)
+  vgg  b1   fwd_bwd      1.814 ms  (p90-p10 0.070)
+  vgg  b32  fwd          9.256 ms  (p90-p10 0.026)
+  vgg  b32  fwd_bwd     28.134 ms  (p90-p10 0.030)
+  sep  b1   fwd          0.632 ms  (p90-p10 0.008)
+  sep  b1   fwd_bwd      2.534 ms  (p90-p10 0.214)
+  sep  b32  fwd         26.105 ms  (p90-p10 0.098)
+  sep  b32  fwd_bwd     79.230 ms  (p90-p10 56.014)
+  ir   b1   fwd          0.844 ms  (p90-p10 2.261)
+  ir   b1   fwd_bwd      4.907 ms  (p90-p10 4.156)
+  ir   b32  fwd         32.286 ms  (p90-p10 11.104)
+  ir   b32  fwd_bwd     79.437 ms  (p90-p10 48.909)
+  cnx  b1   fwd          0.950 ms  (p90-p10 0.008)
+  cnx  b1   fwd_bwd      2.836 ms  (p90-p10 0.021)
+  cnx  b32  fwd         15.165 ms  (p90-p10 0.024)
+  cnx  b32  fwd_bwd     44.608 ms  (p90-p10 0.068)
+
+cell    width    GMAC     params           b1_fwd       b1_fwd_bwd          b32_fwd      b32_fwd_bwd
+e8      1.000  0.8450    731,624     0.39/ 1.00x     1.63/ 1.00x     6.92/ 1.00x    23.07/ 1.00x
+vgg     0.859  0.8546    711,835     0.48/ 1.24x     1.81/ 1.12x     9.26/ 1.34x    28.13/ 1.22x
+sep     3.261  0.8517    457,383     0.63/ 1.62x     2.53/ 1.56x    26.11/ 3.77x    79.23/ 3.43x
+ir      0.919  0.8375    676,476     0.84/ 2.16x     4.91/ 3.02x    32.29/ 4.67x    79.44/ 3.44x
+cnx     0.402  0.8467    902,554     0.95/ 2.43x     2.84/ 1.74x    15.16/ 2.19x    44.61/ 1.93x
+  b1_fwd           iso-GMAC spread = 2.43x (slowest 2.43x, fastest 1.00x)
+  b1_fwd_bwd       iso-GMAC spread = 3.02x (slowest 3.02x, fastest 1.00x)
+  b32_fwd          iso-GMAC spread = 4.67x (slowest 4.67x, fastest 1.00x)
+  b32_fwd_bwd      iso-GMAC spread = 3.44x (slowest 3.44x, fastest 1.00x)
+
+-> /home/indra/sgnnet_bench/dhiraj_ng/results/seg/seg_step026_t0__local.json

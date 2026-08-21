@@ -1,0 +1,21 @@
+{
+  "arm": "monarch",
+  "layer": 23,
+  "P": 128,
+  "M": 16,
+  "d_out": 8,
+  "across": "concat",
+  "rank": 18,
+  "m": 28,
+  "n": 32,
+  "params": 54656,
+  "ffn_params": 13074432,
+  "compress": 239.21,
+  "val_mse": 0.66757,
+  "val_cos": 0.9309,
+  "ppl_orig": 17.16678145996166,
+  "ppl_spliced": 27.612170736763684,
+  "n_train": 278862,
+  "n_val": 24373,
+  "seed": 43
+}

@@ -1,0 +1,24 @@
+k=  2  LOC_R0=0.9600  R1s0.9=0.9450 Δrd=-1.50  LIN=0.9400 Δbb=+2.00 px=3.4
+k=  5  LOC_R0=0.9160  R1s0.9=0.9100 Δrd=-0.60  LIN=0.9240 Δbb=-0.80 px=4.7
+k= 10  LOC_R0=0.8970  R1s0.9=0.8770 Δrd=-2.00  LIN=0.8970 Δbb=+0.00 px=5.3
+k= 20  LOC_R0=0.8025  R1s0.9=0.7915 Δrd=-1.10  LIN=0.8090 Δbb=-0.65 px=5.7
+k= 40  LOC_R0=0.7562  R1s0.9=0.7070 Δrd=-4.92  LIN=0.7638 Δbb=-0.76 px=5.9
+k= 70  LOC_R0=0.6929  R1s0.9=0.6416 Δrd=-5.13  LIN=0.7054 Δbb=-1.25 px=6.0
+k=100  LOC_R0=0.6303  R1s0.9=0.5690 Δrd=-6.13  LIN=0.6531 Δbb=-2.28 px=6.0
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t1_seed3__mini_cpu.json
+k=  2  LOC_R0=0.9750  R1s0.9=0.9900 Δrd=+1.50  LIN=0.9800 Δbb=-0.50 px=3.4
+k=  2  LOC_R0=0.9750  R1s0.9=0.9900 Δrd=+1.50  LIN=0.9800 Δbb=-0.50 px=3.4
+k=  5  LOC_R0=0.9160  R1s0.9=0.9080 Δrd=-0.80  LIN=0.9140 Δbb=+0.20 px=4.7
+k=  5  LOC_R0=0.9160  R1s0.9=0.9080 Δrd=-0.80  LIN=0.9140 Δbb=+0.20 px=4.7
+k= 10  LOC_R0=0.8750  R1s0.9=0.8530 Δrd=-2.20  LIN=0.8660 Δbb=+0.90 px=5.3
+k= 10  LOC_R0=0.8750  R1s0.9=0.8530 Δrd=-2.20  LIN=0.8660 Δbb=+0.90 px=5.3
+k= 20  LOC_R0=0.8395  R1s0.9=0.8135 Δrd=-2.60  LIN=0.8340 Δbb=+0.55 px=5.7
+k= 20  LOC_R0=0.8395  R1s0.9=0.8155 Δrd=-2.40  LIN=0.8340 Δbb=+0.55 px=5.7
+k= 40  LOC_R0=0.7278  R1s0.9=0.6883 Δrd=-3.95  LIN=0.7295 Δbb=-0.17 px=5.9
+k= 40  LOC_R0=0.7278  R1s0.9=0.6920 Δrd=-3.58  LIN=0.7295 Δbb=-0.17 px=5.9
+k= 70  LOC_R0=0.6803  R1s0.9=0.6267 Δrd=-5.36  LIN=0.6913 Δbb=-1.10 px=6.0
+k= 70  LOC_R0=0.6803  R1s0.9=0.6237 Δrd=-5.66  LIN=0.6913 Δbb=-1.10 px=6.0
+k=100  LOC_R0=0.6355  R1s0.9=0.5726 Δrd=-6.29  LIN=0.6527 Δbb=-1.72 px=6.0
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t1_seed4__mini_cpu.json
+k=100  LOC_R0=0.6335  R1s0.9=0.5739 Δrd=-5.96  LIN=0.6527 Δbb=-1.92 px=6.0
+WROTE /Volumes/T9/IndraAstra/dhiraj/neuro_graph/results/glam/ktraj_t1_seed4__mini_cpu.json
