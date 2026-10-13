@@ -50,13 +50,14 @@ P("--ckpt", default="vlm_step023_mlp_r0.25_r0.25_e50_t9352_n500_d6.pt"); P("--se
 P("--arms", nargs="+", default=["disk", "ram", "gpu"]); P("--n_eval", type=int, default=500)
 P("--warmup", type=int, default=20); P("--equiv_n", type=int, default=8)
 P("--equiv_tol", type=float, default=1e-2); P("--smoke_test", action="store_true")
+P("--mode", default="eager", choices=["eager", "compile"], help="compile = section 57 deployed build-once")
 args = parser.parse_args()
 
 if args.smoke_test:
     args.n_eval, args.warmup, args.equiv_n = 20, 3, 2
 
 SLOT = os.environ.get("SGN_SLOT", "local")
-TAG = f"{args.dtype}_{'-'.join(args.arms)}_n{args.n_eval}{args.tag_suffix}"
+TAG = f"{args.dtype}_{'-'.join(args.arms)}_n{args.n_eval}{'' if args.mode == 'eager' else '_' + args.mode}{args.tag_suffix}"
 OUT = ROOT / "results" / "frontier" / f"vlm_step043_frame_latency_{TAG}__{SLOT}.json"
 DATA = ROOT / "data" / "imagenette2-320"
 CKPT = ROOT / "results" / "frontier" / args.ckpt
@@ -66,10 +67,7 @@ DEVICE = (torch.device("cuda") if torch.cuda.is_available()
 
 
 def sync():
-    if DEVICE.type == "cuda":
-        torch.cuda.synchronize()
-    elif DEVICE.type == "mps":
-        torch.mps.synchronize()
+    {"cuda": torch.cuda.synchronize, "mps": torch.mps.synchronize}.get(DEVICE.type, lambda: None)()
 
 
 def stat(xs):
@@ -79,17 +77,18 @@ def stat(xs):
     return {"median": med, "min": s[0], "max": s[-1], "mean": sum(s) / n}
 
 
-def gpu_cfg(ev):
-    """Pull the processor's OWN constants -- never hardcode what the config already states."""
+def gpu_cfg(ev, probe):
+    """Read the OUTPUT shape, not a config key: size.longest_edge=2048 is an outer bound, not 512."""
     ip, mk = ev.p.image_processor, lambda v: torch.tensor(v, device=DEVICE).view(1, -1, 1, 1)
-    side = ip.size.get("longest_edge") or ip.size.get("height") or max(ip.size.values())
-    return int(side), float(ip.rescale_factor), mk(ip.image_mean), mk(ip.image_std)
+    px = ev.p(text=ev.prompt, images=[probe], return_tensors="pt", do_image_splitting=False)
+    return (tuple(px["pixel_values"].shape[-2:]), float(ip.rescale_factor),
+            mk(ip.image_mean), mk(ip.image_std))
 
 
-def gpu_pixels(u8, side, scale, mean, std):
+def gpu_pixels(u8, hw, scale, mean, std):
     """uint8 HWC on host -> normalized fp32 NCHW on device. Upload is uint8, math is on the card."""
     x = u8.to(DEVICE, non_blocking=True).permute(2, 0, 1)[None].float()
-    x = F.interpolate(x, size=(side, side), mode="bilinear", align_corners=False, antialias=True)
+    x = F.interpolate(x, size=hw, mode="bilinear", align_corners=False, antialias=True)
     return ((x * scale) - mean) / std
 
 
@@ -165,11 +164,13 @@ def main():
     val = sample_images(DATA / "val", args.n_eval, seed=args.seed)
     m = AutoModelForImageTextToText.from_pretrained(args.model, dtype=DTYPE[args.dtype])
     ev = VLMEval(m.eval().to(DEVICE), AutoProcessor.from_pretrained(args.model), DEVICE)
+    if args.mode == "compile":  # BEFORE set_layers, exactly as vlm_step040.build; warmup absorbs it
+        mm = ev.m.model; mm.vision_model, mm.text_model = (torch.compile(x, dynamic=False) for x in (mm.vision_model, mm.text_model))
     inter = int(round(ev.full[0].mlp.fc1.out_features * args.ratio))
     st = build_width_student(ev, args.student_depth, inter, "cpu")
     st.load_state_dict(torch.load(CKPT, map_location="cpu"))
     ev.set_layers(st.to(DEVICE).to(DTYPE[args.dtype]))
-    cfg = gpu_cfg(ev)
+    cfg = gpu_cfg(ev, Image.open(val[0][0]).convert("RGB"))
     for path, _ in val[:args.warmup]:
         ev.run(Image.open(path).convert("RGB"))
     diff = equivalence(ev, val, cfg) if "gpu" in args.arms else None
@@ -190,7 +191,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"step": "vlm_step043", "n_eval": len(val), "seed": args.seed,
                                "device": str(DEVICE), "ckpt": args.ckpt, "dtype": args.dtype,
-                               "arms": args.arms, "ratio": args.ratio, "n_params": n_params(st),
+                               "arms": args.arms, "mode": args.mode, "ratio": args.ratio, "n_params": n_params(st),
                                "equiv_tol": args.equiv_tol, "cells": cells}, indent=2, default=str))
     print(f"-> {OUT}", flush=True)
 

@@ -1,0 +1,10 @@
+==============================================================================
+vlm_step044 paired preprocessing  device=cuda  n_acc=3925  n_lat=500  R=5
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 17997.20it/s]
+  top1 proc 0.6839  gpu_bilin 0.6707  gpu_bicub 0.6826   (n=3869)
+  gpu_bilin vs proc: b=166 c=115  delta -1.32 pp  CI95 [-2.17, -0.47]  McNemar p 0.00279  -> COSTS ACCURACY
+  gpu_bicub vs proc: b=67 c=62  delta -0.13 pp  CI95 [-0.70, +0.45]  McNemar p 0.725  -> ACCURACY-EQUIVALENT
+  proc      FRAME pass-median 114.10 (106.95-115.15) R=5  max 443.50 | to-prefill 74.86 (67.72-76.10) max 101.35  flips 0
+  gpu_bilin FRAME pass-median 45.20 (45.16-45.30) R=5  max 48.37 | to-prefill 7.28 (7.27-7.29) max 8.57  flips 0
+  gpu_bicub FRAME pass-median 45.29 (45.22-45.50) R=5  max 54.53 | to-prefill 7.32 (7.31-7.34) max 8.56  flips 0
+-> /home/indra/sgnnet_bench/results/frontier/vlm_step044_paired_preproc_bf16_n3925_r5__5060ti_cuda.json

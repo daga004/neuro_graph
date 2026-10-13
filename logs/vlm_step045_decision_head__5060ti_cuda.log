@@ -1,0 +1,10 @@
+==============================================================================
+vlm_step045 decision head  device=cuda  n_acc=3925  n_lat=500  R=5
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 17096.35it/s]
+  top1 full 0.6826  skip1 0.6826  first 0.7175   (n=3869)
+  skip1 vs full: 0/3869 disagreements -> EXACT
+  first vs full: b=115 c=250  delta +3.49 pp  CI95 [+2.53, +4.45]  McNemar p 1.29e-12  -> INCONCLUSIVE
+  full  FRAME 45.35 (45.34-45.37) R=5 max 48.88 | decision 38.05 (38.04-38.07)
+  skip1 FRAME 23.00 (23.00-23.01) R=5 max 24.22 | decision 15.71 (15.71-15.72)
+  first FRAME 7.43 (7.42-7.44) R=5 max 8.03 | decision 0.13 (0.13-0.13)
+-> /home/indra/sgnnet_bench/results/frontier/vlm_step045_decision_head_bf16_n3925_r5__5060ti_cuda.json

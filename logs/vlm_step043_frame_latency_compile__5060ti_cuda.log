@@ -1,0 +1,8 @@
+==============================================================================
+vlm_step043 frame latency  device=cuda  arms=['disk', 'ram', 'gpu']  n_eval=500
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 251/471 [00:00<00:00, 2450.39it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 2888.71it/s]
+  disk  top1 0.6840  decode 1.26  proc 67.83  h2d 0.59  tower 3.98  prefill 4.05  | FRAME 77.74 ms (max 106.8)  model-only 8.03
+  ram   top1 0.6840  decode 0.00  proc 65.39  h2d 1.89  tower 3.98  prefill 4.04  | FRAME 75.37 ms (max 98.3)  model-only 8.02
+  gpu   top1 0.6660  decode 0.00  proc 0.00  h2d 0.15  tower 3.42  prefill 3.59  | FRAME 7.16 ms (max 8.3)  model-only 7.02
+  gpu equivalence: max|diff| 0.5365 (tol 0.01) -> NOT EQUIVALENT -- latency is a FLOOR, accuracy claim WITHHELD
+-> /home/indra/sgnnet_bench/results/frontier/vlm_step043_frame_latency_bf16_disk-ram-gpu_n500_compile__5060ti_cuda.json

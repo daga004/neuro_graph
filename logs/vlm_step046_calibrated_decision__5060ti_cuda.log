@@ -1,0 +1,9 @@
+==============================================================================
+vlm_step046 calibrated decision  device=cuda  n_acc=3925  R=5
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 19521.11it/s]
+  content-free prior tench 0.000 springer 0.028 cassette 0.036 chainsaw 0.349 church 0.001 horn 0.001 truck 0.026 pump 0.430 golf 0.114 parachute 0.015
+  top1 full 0.6826  first 0.7175  first_cc 0.7136   (n=3869; section 64 full 0.6826, first 0.7175)
+  first_cc_vs_first: b=386 c=371  delta -0.39 pp  CI95 [-1.78, +1.01]  McNemar p 0.611  -> INCONCLUSIVE
+  first_cc_vs_full: b=264 c=384  delta +3.10 pp  CI95 [+1.82, +4.39]  McNemar p 2.77e-06  -> SUPERIOR beyond margin
+  first_cc FRAME 7.48 (7.45-7.49) R=5 max 11.84
+-> /home/indra/sgnnet_bench/results/frontier/vlm_step046_calibrated_decision_bf16_n3925_r5__5060ti_cuda.json

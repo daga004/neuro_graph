@@ -101,6 +101,8 @@
 | `EXPERIMENT_QUEUE.md` | Live prioritized queue — RUNNING + QUEUED only |
 | `EXPERIMENT_QUEUE_history.md` | Historical DONE/KILLED entries P0–P1 |
 | `EXPERIMENT_QUEUE_history_part2.md` | Historical DONE/KILLED entries P1–P3, Completed Experiments |
+| `EXPERIMENT_QUEUE_history_part3–4.md` | Archive 2026-05 (CNN distill, parked, dynamic routing, AH revival) |
+| `EXPERIMENT_QUEUE_history_part5–14.md` | Archive 2026-09-13 split: GPU levers, FINAL CONFIG, GLAM, meditation 004/005, session 42 CNN-GA, VLM, older ROUTE line (index table in EXPERIMENT_QUEUE.md) |
 | `EXPERIMENT_QUEUE_CRITICAL_FINDINGS.md` | All confirmed findings and dead ends (extracted) |
 | `EXPERIMENT_REPORT.md` | Comprehensive experiment report |
 | `PENDING_DISCUSSIONS.md` | Design ideas not yet scripted (INDEX) |

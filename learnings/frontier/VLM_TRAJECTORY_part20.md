@@ -125,6 +125,57 @@ the other half: **a claim written from a cell still in flight gets amended by th
 defended.** §59's 4-of-5 was stated with three of fifteen comparisons unavailable, and it flagged
 that. Flagging it is what made this a one-line amendment instead of a retraction.
 
+## 61. step042 — the bound at 100,000 frames, and the fifth control
+
+§57 named one arm as the only thing that tightens the deployed-stall bound: run step040's soak
+deeper. step042 is that arm, same script, `--control_repeats 16 --repeats 200 --n_eval 500`, gate
+and constants carried verbatim (compile ≥4.5 ms, `STALL_MS` 50.0, band [3,7], known indices
+[0,3,5,10,11]). The control stayed **in-process** — a soak-only run is exactly the move §56
+punished.
+
+**Control reproduced a fifth time, at the identical index set:** 5/16 at [0,3,5,10,11], inside the
+pre-registered band. Four independent processes became five. The read is valid under §56.
+
+**Soak: 0 departures in 200 passes = 0 excursions ≥50 ms in 100,000 consecutive frames.** The
+EVAL-PROTOCOL ARTIFACT branch fired as pre-registered. The bound moves from ~1-in-8000 (step040)
+to **~1-in-100k**.
+
+The publishable sentence is *"no excursion ≥50 ms in 100,000 consecutive frames under the deployed
+build-once protocol"* — **with its n attached, always**. This is a RATE bound, not a mechanism, and
+not "never" (§51/§53). A drone flying for hours executes far more than 100k frames; at 30 fps, 100k
+frames is 56 minutes. The bound is one flight, not a guarantee.
+
+**Whole-arm numbers, read from the JSON (not from monitored passes):**
+
+| arm | R | frames | frame median | frame max | ≥4.5 ms | ≥50 ms |
+|---|---|---|---|---|---|---|
+| soak | 200 | 100,000 | 4.257 | **5.793** (pass 188, img 269) | 239 | 0 |
+| rebuild | 16 | 8,000 | 4.225 | 801.662 (pass 11, img 356) | 159 | 5 |
+
+top1 0.6880 on every one of the 216 passes. The soak arm's worst single frame is **5.79 ms**, an
+order of magnitude under the 50 ms gate and 1.36× its own median — the monitored passes showed 5.24
+ms through pass 133, which was not the arm max. Per-pass wall 57.27 s (55.0–60.0, R=200).
+
+### Amendment to §60 — one dominant site with a rare alternate, not a coin flip
+
+§60 read 2 of 5 positions as "mobile". Four draws per position now say something sharper:
+
+| rep | 037 | 039 | 040 | 042 | shape |
+|---|---|---|---|---|---|
+| 5 | 139 | 247 | 139 | 139 | dominant img139 + rare alternate img247 |
+| 11 | 356 | 356 | 320 | 356 | dominant img356 + rare alternate img320 |
+
+One stray draw in four at each of the two sites — not alternation. Cost is unchanged at every site:
+rep11 801.7 / 802.3 / 805.6 / 808.6 ms; rep5 512.2 / 513.9 / 499.8 / 501.9 ms. §60's "mobile" holds
+in kind and sharpens in degree. **§53 applies here too: 4 draws per position is a shape, not a
+distribution.**
+
+### Method
+
+The asymmetry was stated before the draw and held: 0/200 could not promote the artifact verdict
+beyond what step040 established — it only moved a bound. A single departure would have been far
+more informative than 200 clean passes. Nothing here is a mechanism claim.
+
 ---
 
-§61 onward continues in this file until it nears 200 lines.
+§62 onward continues in part21 (this file closed at 181 lines).

@@ -1,0 +1,240 @@
+==============================================================================
+vlm_step040 clean soak  device=cuda  mode=compile  arms=['rebuild', 'soak']  R=200  n_eval=500  (NO per-image CUDA instrumentation)
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 19215.78it/s]
+  rebuild rep0  top1 0.6880  tower   3.99  prefill   4.57 (img med  4.07  img max  244.47)  wall 58.7s  load1 0.91  <== DEPARTURE, stall img67 244 ms
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 18949.81it/s]
+  rebuild rep1  top1 0.6880  tower   4.01  prefill   4.25 (img med  4.22  img max    5.22)  wall 57.9s  load1 0.95
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 16468.13it/s]
+  rebuild rep2  top1 0.6880  tower   4.04  prefill   4.21 (img med  4.17  img max    5.30)  wall 58.1s  load1 0.99
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 18284.55it/s]
+  rebuild rep3  top1 0.6880  tower   4.07  prefill   5.01 (img med  4.20  img max  398.70)  wall 58.0s  load1 1.00  <== DEPARTURE, stall img175 399 ms
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 16267.03it/s]
+  rebuild rep4  top1 0.6880  tower   4.06  prefill   4.29 (img med  4.25  img max    5.37)  wall 57.9s  load1 0.98
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 16124.96it/s]
+  rebuild rep5  top1 0.6880  tower   4.06  prefill   5.26 (img med  4.24  img max  501.94)  wall 57.9s  load1 0.97  <== DEPARTURE, stall img139 502 ms
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 19038.93it/s]
+  rebuild rep6  top1 0.6880  tower   4.07  prefill   4.21 (img med  4.18  img max    5.19)  wall 58.1s  load1 1.05
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 18789.40it/s]
+  rebuild rep7  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.20  img max    5.15)  wall 58.1s  load1 0.99
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 18854.49it/s]
+  rebuild rep8  top1 0.6880  tower   4.07  prefill   4.22 (img med  4.18  img max    5.26)  wall 58.3s  load1 0.98
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 16834.40it/s]
+  rebuild rep9  top1 0.6880  tower   4.08  prefill   4.31 (img med  4.28  img max    5.21)  wall 58.3s  load1 0.97
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 28735.63it/s]
+  rebuild rep10  top1 0.6880  tower   4.09  prefill   5.74 (img med  4.24  img max  743.75)  wall 58.4s  load1 1.00  <== DEPARTURE, stall img248 744 ms
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 18147.32it/s]
+  rebuild rep11  top1 0.6880  tower   4.07  prefill   5.85 (img med  4.22  img max  801.66)  wall 59.5s  load1 1.02  <== DEPARTURE, stall img356 802 ms
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 17757.14it/s]
+  rebuild rep12  top1 0.6880  tower   4.09  prefill   4.23 (img med  4.19  img max    5.24)  wall 58.7s  load1 0.98
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 15942.78it/s]
+  rebuild rep13  top1 0.6880  tower   4.10  prefill   4.29 (img med  4.25  img max    5.28)  wall 58.3s  load1 0.98
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 16607.13it/s]
+  rebuild rep14  top1 0.6880  tower   4.09  prefill   4.32 (img med  4.28  img max    5.50)  wall 58.4s  load1 0.97
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 18249.41it/s]
+  rebuild rep15  top1 0.6880  tower   4.10  prefill   4.26 (img med  4.22  img max    5.29)  wall 59.8s  load1 0.95
+    rebuild: 5/16 departures (gate 4.5 ms) at reps [0, 3, 5, 10, 11]; known indices [0, 3, 5, 10, 11]
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 16970.78it/s]
+  soak rep0  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.19  img max    5.24)  wall 58.0s  load1 0.96
+  soak rep1  top1 0.6880  tower   4.08  prefill   4.21 (img med  4.19  img max    5.00)  wall 59.2s  load1 0.99
+  soak rep2  top1 0.6880  tower   4.08  prefill   4.22 (img med  4.20  img max    4.36)  wall 59.3s  load1 1.00
+  soak rep3  top1 0.6880  tower   4.08  prefill   4.23 (img med  4.21  img max    5.08)  wall 59.6s  load1 1.00
+  soak rep4  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.56)  wall 55.2s  load1 1.05
+  soak rep5  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    5.01)  wall 55.1s  load1 1.02
+  soak rep6  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.55)  wall 55.6s  load1 1.00
+  soak rep7  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.23  img max    4.77)  wall 58.9s  load1 1.00
+  soak rep8  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.23  img max    4.45)  wall 59.4s  load1 1.00
+  soak rep9  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.84)  wall 59.8s  load1 1.00
+  soak rep10  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.25  img max    5.15)  wall 55.5s  load1 1.00
+  soak rep11  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.48)  wall 55.5s  load1 1.00
+  soak rep12  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.26  img max    5.08)  wall 55.4s  load1 1.00
+  soak rep13  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.52)  wall 55.3s  load1 1.00
+  soak rep14  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.48)  wall 55.5s  load1 1.14
+  soak rep15  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.24  img max    5.04)  wall 59.1s  load1 1.05
+  soak rep16  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    5.22)  wall 55.5s  load1 1.02
+  soak rep17  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    5.03)  wall 55.4s  load1 1.00
+  soak rep18  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.58)  wall 55.4s  load1 1.04
+  soak rep19  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.25  img max    4.50)  wall 55.2s  load1 1.01
+  soak rep20  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.24  img max    4.81)  wall 55.5s  load1 1.00
+  soak rep21  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.23  img max    5.08)  wall 59.3s  load1 1.00
+  soak rep22  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    5.19)  wall 55.2s  load1 1.05
+  soak rep23  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.45)  wall 55.3s  load1 1.02
+  soak rep24  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.58)  wall 55.3s  load1 1.00
+  soak rep25  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.26  img max    4.50)  wall 55.2s  load1 1.04
+  soak rep26  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.85)  wall 55.3s  load1 1.01
+  soak rep27  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.23  img max    4.49)  wall 59.0s  load1 1.00
+  soak rep28  top1 0.6880  tower   4.09  prefill   4.30 (img med  4.27  img max    5.24)  wall 55.3s  load1 1.00
+  soak rep29  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.26  img max    5.11)  wall 55.3s  load1 1.05
+  soak rep30  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    5.10)  wall 55.3s  load1 1.02
+  soak rep31  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.86)  wall 55.1s  load1 1.00
+  soak rep32  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.47)  wall 55.3s  load1 1.11
+  soak rep33  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.52)  wall 59.0s  load1 1.04
+  soak rep34  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.77)  wall 55.1s  load1 1.01
+  soak rep35  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.56)  wall 55.1s  load1 1.07
+  soak rep36  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.53)  wall 55.2s  load1 1.03
+  soak rep37  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.86)  wall 55.0s  load1 1.01
+  soak rep38  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.92)  wall 55.5s  load1 1.08
+  soak rep39  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.23  img max    4.48)  wall 59.0s  load1 1.03
+  soak rep40  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.44)  wall 55.0s  load1 1.01
+  soak rep41  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    4.57)  wall 55.0s  load1 1.06
+  soak rep42  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.51)  wall 55.1s  load1 1.02
+  soak rep43  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.66)  wall 55.1s  load1 1.01
+  soak rep44  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.48)  wall 55.4s  load1 1.00
+  soak rep45  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.24  img max    4.86)  wall 59.5s  load1 1.08
+  soak rep46  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.54)  wall 57.3s  load1 1.03
+  soak rep47  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.27  img max    4.46)  wall 57.3s  load1 1.01
+  soak rep48  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.89)  wall 57.3s  load1 1.05
+  soak rep49  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.25  img max    4.88)  wall 57.2s  load1 1.02
+  soak rep50  top1 0.6880  tower   4.09  prefill   4.26 (img med  4.25  img max    4.81)  wall 57.3s  load1 1.00
+  soak rep51  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.86)  wall 59.6s  load1 1.00
+  soak rep52  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.69)  wall 55.1s  load1 1.00
+  soak rep53  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    5.05)  wall 55.1s  load1 1.00
+  soak rep54  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    5.01)  wall 55.1s  load1 1.00
+  soak rep55  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.26  img max    4.42)  wall 55.0s  load1 1.04
+  soak rep56  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.42)  wall 55.1s  load1 1.01
+  soak rep57  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.24  img max    4.44)  wall 59.4s  load1 1.00
+  soak rep58  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    5.15)  wall 57.3s  load1 1.00
+  soak rep59  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    5.06)  wall 57.3s  load1 1.00
+  soak rep60  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.85)  wall 57.4s  load1 1.00
+  soak rep61  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.67)  wall 57.3s  load1 1.00
+  soak rep62  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.49)  wall 57.3s  load1 1.14
+  soak rep63  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.44)  wall 59.5s  load1 1.04
+  soak rep64  top1 0.6880  tower   4.09  prefill   4.30 (img med  4.27  img max    4.49)  wall 55.2s  load1 1.02
+  soak rep65  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    5.07)  wall 55.1s  load1 1.00
+  soak rep66  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.57)  wall 55.2s  load1 1.12
+  soak rep67  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.44)  wall 55.1s  load1 1.05
+  soak rep68  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    5.12)  wall 55.3s  load1 1.02
+  soak rep69  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.24  img max    4.77)  wall 59.6s  load1 1.00
+  soak rep70  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.47)  wall 57.5s  load1 1.00
+  soak rep71  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.26  img max    4.44)  wall 57.5s  load1 1.00
+  soak rep72  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.70)  wall 57.5s  load1 1.00
+  soak rep73  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.25  img max    4.55)  wall 57.4s  load1 1.00
+  soak rep74  top1 0.6880  tower   4.09  prefill   4.26 (img med  4.25  img max    4.71)  wall 57.4s  load1 1.00
+  soak rep75  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.22  img max    4.45)  wall 59.5s  load1 1.00
+  soak rep76  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    4.50)  wall 57.1s  load1 1.08
+  soak rep77  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.47)  wall 57.1s  load1 1.03
+  soak rep78  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.95)  wall 57.1s  load1 1.01
+  soak rep79  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.60)  wall 57.1s  load1 1.06
+  soak rep80  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.24  img max    4.89)  wall 57.1s  load1 1.02
+  soak rep81  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.23  img max    4.48)  wall 59.4s  load1 1.08
+  soak rep82  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.56)  wall 57.3s  load1 1.03
+  soak rep83  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.49)  wall 57.4s  load1 1.01
+  soak rep84  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.48)  wall 57.4s  load1 1.00
+  soak rep85  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.43)  wall 57.3s  load1 1.00
+  soak rep86  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.88)  wall 57.3s  load1 1.07
+  soak rep87  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.22  img max    5.01)  wall 59.6s  load1 1.02
+  soak rep88  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.54)  wall 57.2s  load1 1.07
+  soak rep89  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.45)  wall 57.1s  load1 1.02
+  soak rep90  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    5.07)  wall 57.2s  load1 1.01
+  soak rep91  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.60)  wall 57.2s  load1 1.00
+  soak rep92  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.47)  wall 57.2s  load1 1.00
+  soak rep93  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.23  img max    4.45)  wall 59.2s  load1 1.00
+  soak rep94  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    5.22)  wall 55.0s  load1 1.00
+  soak rep95  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    4.65)  wall 55.0s  load1 1.00
+  soak rep96  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    4.51)  wall 55.1s  load1 1.00
+  soak rep97  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.94)  wall 55.0s  load1 1.00
+  soak rep98  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.55)  wall 55.2s  load1 1.00
+  soak rep99  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.24  img max    4.82)  wall 59.4s  load1 1.00
+  soak rep100  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.69)  wall 57.4s  load1 1.00
+  soak rep101  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.47)  wall 57.4s  load1 1.00
+  soak rep102  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.55)  wall 57.4s  load1 1.09
+  soak rep103  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    5.03)  wall 57.3s  load1 1.11
+  soak rep104  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.24  img max    4.44)  wall 57.3s  load1 1.04
+  soak rep105  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.22  img max    4.46)  wall 59.2s  load1 1.09
+  soak rep106  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    5.16)  wall 55.0s  load1 1.03
+  soak rep107  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.27  img max    4.59)  wall 55.0s  load1 1.01
+  soak rep108  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    5.06)  wall 55.1s  load1 1.00
+  soak rep109  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.54)  wall 55.0s  load1 1.00
+  soak rep110  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.90)  wall 55.4s  load1 1.00
+  soak rep111  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.22  img max    4.41)  wall 59.7s  load1 1.07
+  soak rep112  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.47)  wall 57.3s  load1 1.02
+  soak rep113  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.53)  wall 57.3s  load1 1.01
+  soak rep114  top1 0.6880  tower   4.09  prefill   4.29 (img med  4.27  img max    4.96)  wall 57.3s  load1 1.04
+  soak rep115  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.26  img max    4.48)  wall 57.3s  load1 1.02
+  soak rep116  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.25  img max    4.51)  wall 57.2s  load1 1.00
+  soak rep117  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.24  img max    4.47)  wall 59.6s  load1 1.00
+  soak rep118  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.50)  wall 57.4s  load1 1.00
+  soak rep119  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.48)  wall 57.4s  load1 1.00
+  soak rep120  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.59)  wall 57.4s  load1 1.00
+  soak rep121  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.46)  wall 57.4s  load1 1.00
+  soak rep122  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.49)  wall 57.3s  load1 1.00
+  soak rep123  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.24  img max    4.84)  wall 59.7s  load1 1.10
+  soak rep124  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.48)  wall 57.4s  load1 1.03
+  soak rep125  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    5.16)  wall 57.3s  load1 1.01
+  soak rep126  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.57)  wall 57.4s  load1 1.00
+  soak rep127  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.48)  wall 57.4s  load1 1.07
+  soak rep128  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.68)  wall 57.3s  load1 1.16
+  soak rep129  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.43)  wall 59.9s  load1 1.12
+  soak rep130  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.48)  wall 57.3s  load1 1.04
+  soak rep131  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.58)  wall 57.3s  load1 1.01
+  soak rep132  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.47)  wall 57.4s  load1 1.00
+  soak rep133  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.88)  wall 57.3s  load1 1.04
+  soak rep134  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.58)  wall 57.3s  load1 1.01
+  soak rep135  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.88)  wall 59.6s  load1 1.00
+  soak rep136  top1 0.6880  tower   4.09  prefill   4.28 (img med  4.25  img max    4.48)  wall 57.3s  load1 1.00
+  soak rep137  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.25  img max    4.55)  wall 57.3s  load1 1.00
+  soak rep138  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.46)  wall 57.4s  load1 1.00
+  soak rep139  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.26  img max    4.56)  wall 57.3s  load1 1.00
+  soak rep140  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.40)  wall 57.3s  load1 1.00
+  soak rep141  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.45)  wall 59.8s  load1 1.00
+  soak rep142  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    4.48)  wall 55.0s  load1 1.00
+  soak rep143  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.57)  wall 55.1s  load1 1.00
+  soak rep144  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    4.99)  wall 55.1s  load1 1.00
+  soak rep145  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.49)  wall 55.0s  load1 1.00
+  soak rep146  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.43)  wall 55.2s  load1 1.00
+  soak rep147  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.23  img max    4.85)  wall 59.6s  load1 1.00
+  soak rep148  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.52)  wall 57.4s  load1 1.05
+  soak rep149  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.45)  wall 57.4s  load1 1.02
+  soak rep150  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.48)  wall 57.4s  load1 1.00
+  soak rep151  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.80)  wall 57.4s  load1 1.00
+  soak rep152  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.25  img max    4.46)  wall 57.4s  load1 1.00
+  soak rep153  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.90)  wall 59.9s  load1 1.00
+  soak rep154  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    5.26)  wall 55.0s  load1 1.00
+  soak rep155  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    4.57)  wall 55.1s  load1 1.00
+  soak rep156  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    4.49)  wall 55.1s  load1 1.05
+  soak rep157  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.84)  wall 55.0s  load1 1.02
+  soak rep158  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.87)  wall 55.1s  load1 1.00
+  soak rep159  top1 0.6880  tower   4.08  prefill   4.25 (img med  4.24  img max    4.86)  wall 59.6s  load1 1.11
+  soak rep160  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.54)  wall 57.4s  load1 1.04
+  soak rep161  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.48)  wall 57.4s  load1 1.10
+  soak rep162  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.48)  wall 57.3s  load1 1.08
+  soak rep163  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.97)  wall 57.3s  load1 1.03
+  soak rep164  top1 0.6880  tower   4.08  prefill   4.26 (img med  4.24  img max    4.47)  wall 57.4s  load1 1.01
+  soak rep165  top1 0.6880  tower   4.09  prefill   4.25 (img med  4.23  img max    4.82)  wall 60.0s  load1 1.00
+  soak rep166  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.65)  wall 55.0s  load1 1.15
+  soak rep167  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    5.11)  wall 55.1s  load1 1.05
+  soak rep168  top1 0.6880  tower   4.08  prefill   4.30 (img med  4.28  img max    5.09)  wall 55.1s  load1 1.02
+  soak rep169  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.27  img max    4.46)  wall 55.1s  load1 1.04
+  soak rep170  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    5.11)  wall 55.3s  load1 1.01
+  soak rep171  top1 0.6880  tower   4.08  prefill   4.23 (img med  4.22  img max    4.44)  wall 59.5s  load1 1.00
+  soak rep172  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    4.47)  wall 57.1s  load1 1.00
+  soak rep173  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.53)  wall 57.2s  load1 1.00
+  soak rep174  top1 0.6880  tower   4.09  prefill   4.30 (img med  4.27  img max    5.08)  wall 57.2s  load1 1.00
+  soak rep175  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.52)  wall 57.2s  load1 1.07
+  soak rep176  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.47)  wall 57.2s  load1 1.02
+  soak rep177  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.23  img max    4.55)  wall 59.5s  load1 1.01
+  soak rep178  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    5.16)  wall 57.2s  load1 1.00
+  soak rep179  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.86)  wall 57.2s  load1 1.00
+  soak rep180  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.53)  wall 57.3s  load1 1.00
+  soak rep181  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.47)  wall 57.4s  load1 1.00
+  soak rep182  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.26  img max    4.70)  wall 57.5s  load1 1.00
+  soak rep183  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.22  img max    4.81)  wall 59.8s  load1 1.00
+  soak rep184  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    4.81)  wall 57.1s  load1 1.00
+  soak rep185  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.26  img max    4.63)  wall 57.2s  load1 1.00
+  soak rep186  top1 0.6880  tower   4.08  prefill   4.29 (img med  4.27  img max    4.56)  wall 57.3s  load1 1.00
+  soak rep187  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.26  img max    4.50)  wall 57.4s  load1 1.00
+  soak rep188  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    5.79)  wall 57.4s  load1 1.00
+  soak rep189  top1 0.6880  tower   4.07  prefill   4.24 (img med  4.22  img max    4.48)  wall 59.6s  load1 1.05
+  soak rep190  top1 0.6880  tower   4.07  prefill   4.27 (img med  4.25  img max    4.45)  wall 57.1s  load1 1.02
+  soak rep191  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.45)  wall 57.2s  load1 1.00
+  soak rep192  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.26  img max    4.48)  wall 57.3s  load1 1.00
+  soak rep193  top1 0.6880  tower   4.09  prefill   4.27 (img med  4.25  img max    4.51)  wall 57.4s  load1 1.00
+  soak rep194  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    4.45)  wall 57.5s  load1 1.00
+  soak rep195  top1 0.6880  tower   4.08  prefill   4.24 (img med  4.22  img max    4.87)  wall 59.7s  load1 1.00
+  soak rep196  top1 0.6880  tower   4.08  prefill   4.28 (img med  4.25  img max    4.46)  wall 57.2s  load1 1.00
+  soak rep197  top1 0.6880  tower   4.08  prefill   4.27 (img med  4.25  img max    5.06)  wall 57.2s  load1 1.00
+  soak rep198  top1 0.6880  tower   4.07  prefill   4.28 (img med  4.26  img max    4.49)  wall 57.2s  load1 1.00
+  soak rep199  top1 0.6880  tower   4.06  prefill   4.27 (img med  4.25  img max    4.59)  wall 57.2s  load1 1.00
+    soak: 0/200 departures (gate 4.5 ms) at reps []; known indices [0, 3, 5, 10, 11]
+
+  control OK (5/16 at [0, 3, 5, 10, 11]). soak 0/200 (100000 frames): EVAL-PROTOCOL ARTIFACT -- bounds a RATE, not a mechanism.
+-> /home/indra/sgnnet_bench/results/frontier/vlm_step040_clean_soak_bf16_rebuild-soak_r200_n500_deep__5060ti_cuda.json
